@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRIME LAUNCHER — неофициальный лаунчер Minecraft Java Edition | Скачать</title>
+<meta name="description" content="PRIME LAUNCHER — бесплатный неофициальный лаунчер Minecraft Java Edition для Windows. Любая версия с официальных серверов Mojang, OptiFine, Forge, NeoForge и Fabric, аккаунт Microsoft или офлайн-имя, автоматический подбор Java. Скачать бесплатно.">
+<meta name="theme-color" content="#04120a">
+<style>
+  :root{
+    --bg:#04120a;
+    --bg2:#07180e;
+    --panel:#07180e;
+    --panel2:#0a2113;
+    --border:#1f8a4d;
+    --border-soft:#14532d;
+    --neon:#3dff8f;
+    --neon-dim:#78e6aa;
+    --text:#e6fff0;
+    --muted:#9bcdb4;
+    --amber:#ffd479;
+    --danger:#ff7d7d;
+    --radius:16px;
+    --maxw:1160px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(61,255,143,.14), transparent 60%),
+      radial-gradient(700px 420px at -10% 30%, rgba(61,255,143,.08), transparent 60%),
+      linear-gradient(180deg,#03100a 0%, var(--bg) 30%, #020b06 100%);
+    color:var(--text);
+    line-height:1.55;
+  }
+  a{color:var(--neon)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(3,16,10,.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .nav{display:flex;align-items:center;gap:18px;padding:12px 0;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em;color:var(--neon);text-decoration:none;font-size:18px}
+  .logo .cube{
+    width:30px;height:30px;border-radius:8px;flex:0 0 auto;
+    background:linear-gradient(145deg,#17e66e,#0a5c2e);
+    box-shadow:0 0 14px rgba(61,255,143,.45), inset 0 0 0 2px rgba(230,255,240,.25);
+    display:grid;place-items:center;color:#03130a;font-size:16px;font-weight:900;
+  }
+  .logo small{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:0}
+  .nav nav{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap}
+  .nav nav a{color:var(--text);text-decoration:none;font-size:14px;font-weight:600;opacity:.9}
+  .nav nav a:hover{color:var(--neon);opacity:1}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:12px 22px;border-radius:12px;border:1px solid var(--border);
+    background:linear-gradient(180deg,#0d4527,#062a18);
+    color:var(--text);font-weight:700;text-decoration:none;cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    font-size:15px;line-height:1.2;text-align:center;
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(61,255,143,.25);background:linear-gradient(180deg,#128544,#08351d)}
+  .btn:active{transform:translateY(0)}
+  .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--neon);outline-offset:2px;
+  }
+  .btn-primary{
+    background:linear-gradient(180deg,#1db954,#0b6b34);
+    border-color:var(--neon);color:#eafff2;
+    box-shadow:0 0 0 1px rgba(61,255,143,.25), 0 8px 28px rgba(61,255,143,.22);
+    animation:pulseGlow 2.4s ease-in-out infinite;
+  }
+  .btn-primary:hover{background:linear-gradient(180deg,#25c861,#0d7a3c)}
+  .btn-ghost{background:rgba(61,255,143,.06)}
+  .btn-small{padding:9px 16px;font-size:14px;border-radius:10px}
+  @keyframes pulseGlow{
+    0%,100%{box-shadow:0 0 0 1px rgba(61,255,143,.25),0 8px 28px rgba(61,255,143,.18)}
+    50%{box-shadow:0 0 0 1px rgba(61,255,143,.55),0 8px 34px rgba(61,255,143,.38)}
+  }
+  /* ---------- hero ---------- */
+  .hero{padding:56px 0 30px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+  .badge{
+    display:inline-block;padding:5px 12px;border:1px solid var(--border);border-radius:999px;
+    color:var(--amber);font-size:12.5px;font-weight:700;background:rgba(255,212,121,.07);
+    margin-bottom:16px;
+  }
+  h1{font-size:clamp(38px,6vw,64px);line-height:1.02;margin:0 0 14px;letter-spacing:.01em}
+  h1 .neon{color:var(--neon);text-shadow:0 0 24px rgba(61,255,143,.45)}
+  .lead{font-size:18px;color:#c9f5da;margin:0 0 10px;max-width:560px}
+  .disclaimer{color:var(--amber);font-size:13.5px;margin:0 0 22px;max-width:560px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    font-size:12.5px;font-weight:600;color:var(--neon-dim);
+    border:1px solid var(--border-soft);background:rgba(61,255,143,.05);
+    padding:5px 11px;border-radius:999px;
+  }
+  /* launcher mock */
+  .mock{
+    background:linear-gradient(180deg,#071a10,#04120a);
+    border:1px solid var(--border);border-radius:18px;
+    box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 44px rgba(61,255,143,.12);
+    padding:14px;animation:floaty 6s ease-in-out infinite;
+  }
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .mock-head{display:flex;justify-content:space-between;align-items:baseline;padding:2px 4px 8px;border-bottom:2px solid #17e66e;margin-bottom:8px}
+  .mock-title{color:var(--neon);font-weight:900;font-size:20px;letter-spacing:.03em}
+  .mock-ver{color:var(--neon-dim);font-size:12px;font-weight:700}
+  .mock-disclaimer{color:var(--amber);font-size:10.5px;font-weight:700;background:#1d1303;border-radius:8px;padding:6px 9px;margin-bottom:10px}
+  .mock-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:10px}
+  .mock-panel{border:1px solid var(--border-soft);border-radius:12px;padding:9px 10px;background:var(--panel2);margin-bottom:10px}
+  .mock-panel h4{margin:0 0 8px;color:var(--neon);font-size:11px;letter-spacing:.08em}
+  .mock-field{background:#020c06;border:1px solid var(--border-soft);border-radius:8px;padding:6px 9px;font-size:12.5px;color:var(--text);display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+  .mock-field .arr{color:var(--neon-dim)}
+  .mock-btns{display:flex;gap:7px}
+  .mock-btn{flex:1;text-align:center;font-size:11.5px;font-weight:700;border:1px solid var(--border);border-radius:8px;padding:6px 4px;background:linear-gradient(180deg,#0d4527,#062a18)}
+  .mock-check{font-size:12px;color:var(--text);margin:4px 0}
+  .mock-check .box{display:inline-block;width:13px;height:13px;border:1.5px solid var(--neon);border-radius:3px;margin-right:7px;vertical-align:-2px;background:rgba(61,255,143,.16)}
+  .mock-play{
+    text-align:center;font-weight:900;font-size:19px;letter-spacing:.06em;color:#eafff2;
+    background:linear-gradient(180deg,#1db954,#0b6b34);border:1px solid var(--neon);border-radius:12px;
+    padding:13px;margin:14px 0 10px;animation:pulseGlow 2.4s ease-in-out infinite;
+  }
+  .mock-logbar{font-size:12px;font-weight:700;text-align:center;border:1px solid var(--border);border-radius:9px;padding:7px;background:linear-gradient(180deg,#0d4527,#062a18)}
+  .mock-small{font-size:11px;color:var(--muted)}
+  /* ---------- sections ---------- */
+  section{padding:44px 0}
+  .section-head{max-width:760px;margin-bottom:26px}
+  .section-head h2{font-size:clamp(26px,4vw,38px);margin:0 0 8px}
+  .section-head p{color:var(--muted);margin:0;font-size:16px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{
+    background:linear-gradient(180deg,rgba(61,255,143,.05),rgba(61,255,143,.015)),var(--panel);
+    border:1px solid var(--border-soft);border-radius:var(--radius);padding:20px;
+    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+  }
+  .card:hover{transform:translateY(-3px);border-color:var(--border);box-shadow:0 12px 30px rgba(0,0,0,.4),0 0 18px rgba(61,255,143,.12)}
+  .card .icon{font-size:26px;margin-bottom:8px;height:34px}
+  .card h3{margin:0 0 8px;font-size:17px}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .card p strong{color:var(--text)}
+  /* download */
+  .download-box{
+    border:1px solid var(--border);border-radius:20px;padding:30px;
+    background:radial-gradient(600px 260px at 50% 0%, rgba(61,255,143,.14), transparent 65%),linear-gradient(180deg,#0a2414,#05170c);
+    text-align:center;
+  }
+  .download-box h3{margin:0 0 8px;font-size:24px}
+  .download-box p{color:var(--muted);margin:0 auto 18px;max-width:640px}
+  .file-meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 20px}
+  .download-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .note{font-size:13px;color:var(--amber);margin-top:16px}
+  /* guide */
+  .guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .guide-card{background:var(--panel);border:1px solid var(--border-soft);border-radius:var(--radius);padding:22px}
+  .guide-card.wide{grid-column:1/-1}
+  .guide-card h3{margin:0 0 10px;font-size:18px;display:flex;gap:10px;align-items:baseline}
+  .guide-card h3 .step{
+    flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--neon);color:#03130a;
+    display:inline-grid;place-items:center;font-size:14px;font-weight:900;transform:translateY(4px);
+  }
+  .guide-card p,.guide-card li{color:#cdeeda;font-size:14.5px}
+  .guide-card ul,.guide-card ol{margin:6px 0 6px 18px;padding:0}
+  .guide-card li{margin:5px 0}
+  .guide-card code,.inline-code{
+    background:#020c06;border:1px solid var(--border-soft);border-radius:6px;padding:1px 7px;
+    font-family:Consolas,"Courier New",monospace;font-size:13px;color:var(--neon-dim);word-break:break-all;
+  }
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+  th,td{border:1px solid var(--border-soft);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:rgba(61,255,143,.08);color:var(--neon)}
+  td{color:#cdeeda}
+  .warn{border:1px solid rgba(255,212,121,.55);background:rgba(255,212,121,.07);border-radius:12px;padding:12px 14px;font-size:14px;color:#ffe1a1;margin-top:10px}
+  .ok{border:1px solid rgba(61,255,143,.45);background:rgba(61,255,143,.06);border-radius:12px;padding:12px 14px;font-size:14px;color:#c9f5da;margin-top:10px}
+  details.faq{background:var(--panel);border:1px solid var(--border-soft);border-radius:12px;padding:4px 16px;margin-bottom:10px}
+  details.faq summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:15.5px}
+  details.faq summary:hover{color:var(--neon)}
+  details.faq .faq-body{padding:0 0 14px;color:#cdeeda;font-size:14.5px}
+  details.faq .faq-body p{margin:6px 0}
+  /* comments */
+  .comments-box{background:var(--panel);border:1px solid var(--border-soft);border-radius:20px;padding:26px}
+  .comment-form{display:grid;gap:12px;margin-bottom:22px}
+  .comment-form label{font-weight:700;font-size:14px}
+  .comment-form input,.comment-form textarea{
+    width:100%;background:#020c06;border:1px solid var(--border-soft);border-radius:10px;
+    color:var(--text);padding:11px 13px;font:inherit;font-size:15px;
+  }
+  .comment-form input:focus,.comment-form textarea:focus{border-color:var(--neon)}
+  .form-error{color:var(--danger);font-size:14px;min-height:1.2em}
+  .comment{
+    border:1px solid var(--border-soft);border-radius:14px;padding:14px 16px;margin-bottom:12px;
+    background:linear-gradient(180deg,rgba(61,255,143,.04),transparent),#050f09;
+  }
+  .comment-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .comment-name{font-weight:800;color:var(--neon)}
+  .comment-date{color:var(--muted);font-size:12.5px}
+  .comment-text{white-space:pre-wrap;word-break:break-word;font-size:15px}
+  .comment-del{
+    margin-left:auto;background:none;border:1px solid var(--border-soft);color:var(--muted);
+    border-radius:8px;padding:3px 9px;cursor:pointer;font-size:12.5px;
+  }
+  .comment-del:hover{color:var(--danger);border-color:var(--danger)}
+  .empty-comments{color:var(--muted);border:1px dashed var(--border-soft);border-radius:14px;padding:18px;text-align:center}
+  .small-note{color:var(--muted);font-size:12.5px;margin-top:10px}
+  /* footer */
+  footer.site{border-top:1px solid var(--border-soft);padding:30px 0 40px;margin-top:20px}
+  .footer-grid{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+  .footer-grid p{color:var(--muted);font-size:13.5px;max-width:560px;margin:6px 0}
+  .footer-links{display:flex;gap:10px;flex-wrap:wrap}
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.visible{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
+  @media (max-width: 920px){
+    .hero-grid,.guide-grid{grid-template-columns:1fr}
+    .mock{max-width:560px}
+  }
+  @media (max-width: 640px){
+    .nav nav{display:none}
+    .hero{padding-top:34px}
+    .download-box,.comments-box{padding:20px}
+    .cta-row .btn{flex:1 1 100%}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="PRIME LAUNCHER — наверх">
+      <span class="cube" aria-hidden="true">P</span>
+      <span>PRIME LAUNCHER<br><small>неофициальный лаунчер Minecraft</small></span>
+    </a>
+    <nav aria-label="Основная навигация">
+      <a href="#features">Возможности</a>
+      <a href="#download">Скачать</a>
+      <a href="#guide">Инструкция</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#comments">Комментарии</a>
+    </nav>
+    <a class="btn btn-primary btn-small" href="https://cloud.mail.ru/public/RjBu/5fc4ijxV6" target="_blank" rel="noopener">Скачать ⬇</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <div class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="badge">⚠ Не является официальным продуктом Mojang или Microsoft</span>
+        <h1><span class="neon">PRIME</span> LAUNCHER</h1>
+        <p class="lead">Minecraft Java Edition без лишнего шума: любая версия с официальных серверов Mojang, моды в один клик, аккаунт Microsoft или офлайн-имя, автоматический подбор Java под версию игры.</p>
+        <p class="disclaimer">PRIME LAUNCHER не аффилирован с Mojang, Microsoft и Xbox и не одобрен ими. Файлов игры в лаунчере нет — версии скачиваются с официальных серверов Mojang.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://cloud.mail.ru/public/RjBu/5fc4ijxV6" target="_blank" rel="noopener">⬇ Скачать PRIME_LAUNCHER.exe</a>
+          <a class="btn btn-ghost" href="/cdn-cgi/l/email-protection#512123383c340e3d30243f32393423112b307f253e213a323e23217f323e3c6e2224333b3432256c7415617468177415607469617415617413647415617413657415617413137415617413147415617413677415617413647415617413157415617413697415617413647463617415617413147415617413607415617413157415617413147415617413637415617413137415617413647415617413157415617413697415607469177463610103181c147463611d10041f12191403">✉ Предложить обновление</a>
+        </div>
+        <div class="chips">
+          <span class="chip">Windows Vista–11</span>
+          <span class="chip">.NET Framework 4.0+</span>
+          <span class="chip">Без установки</span>
+          <span class="chip">Всего ~176 КБ</span>
+          <span class="chip">Бесплатно</span>
+        </div>
+      </div>
+
+      <!-- launcher mock -->
+      <div class="mock" role="img" aria-label="Интерфейс PRIME LAUNCHER: выбор версии 1.12.2, аккаунт DEFLIX, память 8192 мегабайт и кнопка Играть">
+        <div class="mock-head"><span class="mock-title">PRIME LAUNCHER</span><span class="mock-ver">v1.1.2</span></div>
+        <div class="mock-disclaimer">НЕОФИЦИАЛЬНЫЙ ЛАУНЧЕР: не является официальным продуктом Mojang или Microsoft</div>
+        <div class="mock-grid">
+          <div>
+            <div class="mock-panel">
+              <h4>АККАУНТ</h4>
+              <div class="mock-field"><span>DEFLIX</span><span class="arr">▾</span></div>
+              <div class="mock-btns"><span class="mock-btn">+ Новый</span><span class="mock-btn">Удалить</span></div>
+            </div>
+            <div class="mock-panel">
+              <h4>НАСТРОЙКИ ИГРЫ</h4>
+              <div class="mock-field"><span>8192 МБ (8 ГБ)</span><span class="arr">▾</span></div>
+              <div class="mock-check"><span class="box"></span>Полноэкранный режим</div>
+              <div class="mock-small">Java подберётся автоматически</div>
+            </div>
+          </div>
+          <div>
+            <div class="mock-panel">
+              <h4>ВЕРСИЯ MINECRAFT</h4>
+              <div class="mock-field"><span>✓ 1.12.2</span><span class="arr">▾</span></div>
+              <div class="mock-check"><span class="box"></span>Только релизы</div>
+              <div class="mock-small">1.12.2 • скачана ✓ • релиз</div>
+            </div>
+            <div class="mock-panel">
+              <h4>МОДИФИКАЦИИ</h4>
+              <div class="mock-check"><span class="box"></span>OptiFine&nbsp;&nbsp; <span class="box"></span>Forge</div>
+              <div class="mock-check"><span class="box"></span>NeoForge&nbsp;&nbsp; <span class="box"></span>Fabric</div>
+            </div>
+          </div>
+        </div>
+        <div class="mock-play">▶ ИГРАТЬ</div>
+        <div class="mock-logbar">▶ Журнал — нажмите, чтобы развернуть</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FEATURES ================= -->
+  <section id="features" class="wrap reveal">
+    <div class="section-head">
+      <h2>Возможности</h2>
+      <p>Всё необходимое для игры — и ничего лишнего. Лаунчер работает из одного файла, без установки и лишних окон.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="icon" aria-hidden="true">🌍</div>
+        <h3>Любая версия Minecraft</h3>
+        <p>Релизы, снапшоты и старые версии из официального манифеста Mojang. Загрузка — только с серверов Mojang (<strong>piston-meta / piston-data / libraries</strong>) с проверкой SHA-1.</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true">🧩</div>
+        <h3>Моды в один клик</h3>
+        <p><strong>OptiFine</strong> отдельно или с Forge, а также <strong>Forge</strong>, <strong>NeoForge</strong> и <strong>Fabric</strong> — установятся сами под выбранную версию игры.</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true">👤</div>
+        <h3>Два вида аккаунта</h3>
+        <p>Официальный вход Microsoft (код на microsoft.com/link) для онлайн-игры — или офлайн-имя без входа. Офлайн-имён можно сохранить несколько и переключаться между ними.</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true">☕</div>
+        <h3>Java сама подберётся</h3>
+        <p>Лаунчер найдёт подходящую Java (8/11/17/21) под версию игры. Нет Java — скачает портативную <strong>Adoptium Temurin</strong> и проверит её по SHA-256.</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true">🧠</div>
+        <h3>Память как надо</h3>
+        <p>Пресеты 1–16 ГБ, ползунок в меню памяти или точный ручной ввод: <strong>6144</strong>, <strong>6 ГБ</strong>, <strong>1.5 GB</strong> — диапазон от 512 МБ до 32 ГБ.</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true">✓</div>
+        <h3>Видно, что скачано</h3>
+        <p>Уже скачанные версии помечены галочкой и подсвечены в списке. По умолчанию показываются только релизы, есть поиск и фильтр «только скачанные».</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true">💾</div>
+        <h3>Настройки запоминаются</h3>
+        <p>Аккаунты, память, версия, моды и даже состояние журнала сохраняются автоматически — при каждом изменении и при выходе из лаунчера.</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true">🌐</div>
+        <h3>Язык системы</h3>
+        <p>Интерфейс и язык игры подставляются из языка Windows: русский, английский, нидерландский и другие языки для самой игры.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DOWNLOAD ================= -->
+  <section id="download" class="wrap reveal">
+    <div class="download-box">
+      <h3>Скачать PRIME LAUNCHER</h3>
+      <p>Один файл <strong>PRIME_LAUNCHER.exe</strong> — без установщика. Скачивание ведёт на публичную ссылку в облаке Mail.ru.</p>
+      <div class="file-meta">
+        <span class="chip">Файл: PRIME_LAUNCHER.exe</span>
+        <span class="chip">Размер: ~176 КБ</span>
+        <span class="chip">Windows Vista SP2 – 11</span>
+        <span class="chip">.NET Framework 4.0+</span>
+      </div>
+      <div class="download-actions">
+        <a class="btn btn-primary" href="https://cloud.mail.ru/public/RjBu/5fc4ijxV6" target="_blank" rel="noopener">⬇ Скачать с облака Mail.ru</a>
+        <a class="btn btn-ghost" href="/cdn-cgi/l/email-protection#aededcc7c3cbf1c2cfdbc0cdc6cbdceed4cf80dac1dec5cdc1dcde80cdc1c391dddbccc4cbcdda938bea9e8b97e88bea9f8b969e8bea9e8bec9b8bea9e8bec9a8bea9e8becec8bea9e8beceb8bea9e8bec988bea9e8bec9b8bea9e8becea8bea9e8bec968bea9e8bec9b8b9c9e8bea9e8beceb8bea9e8bec9f8bea9e8becea8bea9e8beceb8bea9e8bec9c8bea9e8becec8bea9e8bec9b8bea9e8becea8bea9e8bec968bea9f8b96e88b9c9efefce7e3eb8b9c9ee2effbe0ede6ebfc88ccc1cad7938bea9e8b979c8bea9e8bec9b8bea9f8b969e8bea9f8b969f8bea9e8bec968bea9f8b96e88b9c9e8bea9e8becec8bea9e8bec9e8bea9f8b969d8bea9e8becea8bea9f8b96998bea9e8bec9b8bea9f8b969e8bea9e8bec9e8b9def8b9eea8b9eef8bea9e8b979c8bea9e8bec9e8bea9f8b96968bea9e8bec9e8b9c9e8bea9e8b97eb8bea9e8bef9f8b9def8b9eea8b9eef8bea9e8bef998bea9f8b969c8bea9e8beceb8b9c9e8bea9e8bece88bea9f8b969e8bea9e8bec9b8bea9e8bec9a8bea9e8becec8bea9e8bec9e8bea9e8bec9d8bea9e8bec9e8bea9e8bec9b8bea9e8beced8b9def8b9eea8b9eef">✉ Предложить обновление</a>
+      </div>
+      <p class="note">Не нашёл нужную функцию или встретил ошибку? Напишите на <a href="/cdn-cgi/l/email-protection#9bebe9f2f6fec4f7faeef5f8f3fee9dbe1fab5eff4ebf0f8f4e9ebb5f8f4f6"><span class="__cf_email__" data-cfemail="5525273c38300a3934203b363d3027152f347b213a253e363a27257b363a38">[email&#160;protected]</span></a> — каждое предложение по обновлению читается.</p>
+    </div>
+  </section>
+
+  <!-- ================= GUIDE ================= -->
+  <section id="guide" class="wrap reveal">
+    <div class="section-head">
+      <h2>Подробная инструкция</h2>
+      <p>От первого запуска до собственной сборки с модами — по шагам. Если что-то не работает, внизу есть раздел частых проблем.</p>
+    </div>
+
+    <div class="guide-grid">
+      <div class="guide-card">
+        <h3><span class="step">1</span> Первый запуск</h3>
+        <ol>
+          <li>Скачайте <span class="inline-code">PRIME_LAUNCHER.exe</span> по кнопке выше.</li>
+          <li>Положите exe в обычную папку, куда можно писать, например создайте <span class="inline-code">C:\Users\Вы\Рабочий стол\PRIME_LAUNCHER\</span> и положите файл туда. Не запускайте из <span class="inline-code">Program Files</span> и временных папок — там лаунчеру некуда сохранять файлы.</li>
+          <li>Запустите exe двойным кликом. Установщик не нужен.</li>
+        </ol>
+        <div class="warn">Лаунчер неподписанный, поэтому Windows SmartScreen может показать предупреждение «Windows защитил ваш компьютер». Нажмите <b>«Подробнее» → «Выполнить в любом случае»</b> — это нормальное поведение для независимых программ такого размера.</div>
+        <p>Требуется <strong>.NET Framework 4.0 или новее</strong> (на Windows 10/11 он уже есть). Интернет нужен для загрузки игры, модов и Java.</p>
+      </div>
+
+      <div class="guide-card">
+        <h3><span class="step">2</span> Где хранятся файлы</h3>
+        <p>Лаунчер портативный: по умолчанию всё лежит рядом с exe в папке <span class="inline-code">.prime</span>. Если папка с exe недоступна для записи, лаунчер автоматически использует <span class="inline-code">%AppData%\Roaming\PRIME_LAUNCHER</span>. Актуальный путь всегда написан в журнале при запуске («Файлы игры: ...») и на главном экране под кнопками.</p>
+        <table>
+          <tr><th>Файл / папка</th><th>Что внутри</th></tr>
+          <tr><td><code>settings.txt</code></td><td>Настройки, аккаунты и (для Microsoft) токены входа. Не публикуйте этот файл!</td></tr>
+          <tr><td><code>minecraft\</code></td><td>Сама игра: версии, библиотеки, ассеты, сохранения, моды</td></tr>
+          <tr><td><code>runtime\</code></td><td>Автоматически скачанная Java (Adoptium Temurin), если своей не нашлось</td></tr>
+          <tr><td><code>loaders\</code>, <code>optifine\</code></td><td>Кэши установщиков загрузчиков и OptiFine</td></tr>
+          <tr><td><code>prime-launcher.log</code></td><td>Журнал работы лаунчера</td></tr>
+        </table>
+        <div class="warn">У каждого расположения — свой профиль настроек и скачанных файлов. Запускайте exe всегда из одной папки. Чтобы перенести профиль, скопируйте папку <code>.prime</code> целиком рядом с новым местом exe.</div>
+      </div>
+
+      <div class="guide-card">
+        <h3><span class="step">3</span> Аккаунты: офлайн и Microsoft</h3>
+        <p><strong>Офлайн-имя (без входа)</strong> — для одиночной игры и серверов с offline-mode:</p>
+        <ul>
+          <li>имя: 3–16 символов, буквы, цифры и «_»;</li>
+          <li>одно поле ввода: выберите сохранённое имя из выпадающего списка или напечатайте новое прямо в поле;</li>
+          <li><b>«+ Новый»</b> — сохранить введённое имя в список; <b>«Удалить»</b> — убрать выбранное имя из списка;</li>
+          <li>имя, с которым вы нажали «ИГРАТЬ», сохраняется автоматически.</li>
+        </ul>
+        <p><strong>Официальный аккаунт Microsoft</strong> — нужен для онлайн-игры на официальных серверах и работает как в обычном лаунчере:</p>
+        <ol>
+          <li>Выберите «Официальный аккаунт Microsoft» и нажмите «Войти через Microsoft».</li>
+          <li>Откроется окно с кодом: перейдите по ссылке (можно с телефона), введите код и подтвердите вход.</li>
+          <li>Окно закроется само. Сессия запоминается и обновляется автоматически. Кнопка «Выйти» сбрасывает вход.</li>
+        </ol>
+      </div>
+
+      <div class="guide-card">
+        <h3><span class="step">4</span> Выбор версии Minecraft</h3>
+        <ul>
+          <li>Нажмите <b>«Обновить список»</b> — версии загрузятся с официального манифеста Mojang.</li>
+          <li>По умолчанию включён фильтр <b>«Только релизы»</b> — снапшоты и старые бета/альфа скрыты. Снимите галочку, чтобы увидеть все версии.</li>
+          <li>Откройте список кнопкой с номером версии: сверху есть <b>поиск</b> и фильтр «Только скачанные».</li>
+          <li>Скачанные версии помечены <b>«✓»</b>, подсвечены и подписаны «скачана» — их не придётся качать заново.</li>
+          <li>Под списком видна информация о выбранной версии: тип, дата выхода и статус загрузки.</li>
+        </ul>
+        <div class="ok">Первая загрузка версии — самая долгая (клиент, библиотеки и ассеты). Дальше лаунчер докачивает только недостающее.</div>
+      </div>
+
+      <div class="guide-card">
+        <h3><span class="step">5</span> Оперативная память</h3>
+        <ul>
+          <li>Кнопка с текущим значением (например, «8192 МБ (8 ГБ) ▾») открывает меню: <b>ползунок</b> и пресеты от 512 МБ до 16 ГБ — значение применяется сразу.</li>
+          <li>Точный объём можно ввести вручную в поле рядом: <span class="inline-code">6144</span>, <span class="inline-code">6 ГБ</span>, <span class="inline-code">1.5 GB</span> — затем Enter или кнопка «✓». Диапазон: от 512 МБ до 32 ГБ.</li>
+          <li>Ориентир: для обычной игры хватает 2–4 ГБ, с модами комфортнее 4–8 ГБ. Выделяйте не больше, чем свободная оперативная память компьютера.</li>
+        </ul>
+      </div>
+
+      <div class="guide-card">
+        <h3><span class="step">6</span> Моды: OptiFine, Forge, NeoForge, Fabric</h3>
+        <ul>
+          <li><b>OptiFine</b> можно включить отдельно (запуск через его твикер) или вместе с Forge — тогда он попадёт в папку <span class="inline-code">mods</span>.</li>
+          <li><b>Forge</b>, <strong>NeoForge</strong> и <strong>Fabric</strong> взаимоисключающие: выберите не более одного — подберётся последняя версия под выбранную игру.</li>
+          <li>Установка идёт в фоне без окон установщиков; первый запуск с новым модом занимает время на загрузку файлов.</li>
+          <li>Для Fabric используется официальный загрузчик с meta.fabricmc.net, для Forge/NeoForge — официальные установщики с их maven-репозиториев.</li>
+        </ul>
+      </div>
+
+      <div class="guide-card wide">
+        <h3><span class="step">7</span> Java: автоматический подбор</h3>
+        <p>Каждая версия Minecraft требует свою Java: версии до 1.16.5 — Java 8, 1.17–1.20.4 — Java 17, новее — Java 21. Лаунчер сам находит подходящую установленную Java и не берёт «сломанные» варианты. Если подходящей Java нет (или для старой игры установлена только Java 17+, на которой она падает), лаунчер скачает портативную <strong>Adoptium Temurin</strong> с adoptium.net, проверит её по SHA-256 и положит в <span class="inline-code">runtime\</span> — ставить Java отдельно не нужно.</p>
+        <p>Свою Java можно указать вручную в настройках (поле «Java» и кнопка «...»): нужен путь к настоящему <span class="inline-code">java.exe</span>, например <span class="inline-code">C:\Program Files\Java\jdk-17\bin\java.exe</span>. Поле «Java 17 найдена (подбор при запуске)» под ним подскажет, что нашлось на компьютере.</p>
+        <div class="warn">Если видите ошибку <code>could not open '...\jre-1.8\lib\amd64\jvm.cfg'</code> — ваша старая установка Java повреждена (обычно виноват Oracle-«шлюз» javapath). Лаунчер такие варианты пропускает и сам скачает рабочую Temurin; при желании переустановите Java с официального сайта.</div>
+      </div>
+
+      <div class="guide-card wide">
+        <h3><span class="step">8</span> Запуск игры и журнал</h3>
+        <ol>
+          <li>Выберите аккаунт, версию, при необходимости моды и память.</li>
+          <li>Нажмите <b>«ИГРАТЬ»</b>. Прогресс загрузки отображается полосой над журналом.</li>
+          <li>Журнал по умолчанию <b>свёрнут</b> — разверните его кнопкой «Журнал», чтобы увидеть загрузку и вывод игры. Состояние журнала запоминается.</li>
+          <li>Галочка «Полноэкранный режим» добавляет игре флаг <span class="inline-code">--fullscreen</span>.</li>
+          <li>Язык игры и интерфейса следует языку Windows. Если у уже настроенной игры в <span class="inline-code">options.txt</span> задан свой язык, он имеет приоритет — поменяйте язык один раз в настройках самой игры.</li>
+        </ol>
+        <p>Все настройки сохраняются при каждом изменении и при выходе: аккаунты, память, версия, моды, путь к Java, фильтр версий и состояние журнала. Кнопка «Открыть папку игры» открывает папку <span class="inline-code">minecraft\</span> в проводнике — там лежат сохранения (<code>saves\</code>) и моды (<code>mods\</code>).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq" class="wrap reveal">
+    <div class="section-head">
+      <h2>Частые проблемы</h2>
+      <p>Если здесь нет ответа — напишите на <a href="/cdn-cgi/l/email-protection#c0b0b2a9ada59faca1b5aea3a8a5b280baa1eeb4afb0aba3afb2b0eea3afad"><span class="__cf_email__" data-cfemail="b2c2c0dbdfd7edded3c7dcd1dad7c0f2c8d39cc6ddc2d9d1ddc0c29cd1dddf">[email&#160;protected]</span></a> или оставьте комментарий ниже.</p>
+    </div>
+
+    <details class="faq">
+      <summary>Ошибка «Could not find or load main class net.minecraft.client.main.Main»</summary>
+      <div class="faq-body"><p>Такое было в старых версиях лаунчера для версий без современного блока аргументов (например, 1.12.2 не попадала в classpath). В актуальной версии это исправлено — скачайте последнюю сборку по кнопке выше и повторите запуск.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>Ошибка про jvm.cfg / «Could not open ... jvm.cfg»</summary>
+      <div class="faq-body"><p>Выбранный java.exe ссылается на повреждённую или удалённую установку Java — чаще всего это старый Oracle-шлюз <code>javapath</code>. Лаунчер такие варианты отбрасывает при проверке версии. Если ошибка повторяется, укажите в настройках путь к настоящей Java или переустановите Java; либо удалите битую установку JRE 8 — лаунчер сам скачает рабочую Temurin 8 для старых версий.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>После смены места exe настройки «сбросились»</summary>
+      <div class="faq-body"><p>Настройки привязаны к папке профиля рядом с exe (или к AppData — см. шаг 2 инструкции). При запуске из нового места создаётся новый профиль. Перенесите профиль: закройте лаунчер и скопируйте папку <code>.prime</code> рядом с новым расположением exe (или хотя бы файл <code>settings.txt</code> — для настроек и аккаунтов, без скачанных файлов игры).</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>Можно ли удалить папку .prime рядом с exe?</summary>
+      <div class="faq-body"><p>Можно: при следующем запуске лаунчер создаст её заново. Но удалится всё содержимое: настройки и аккаунты, скачанная игра и Java. Игра и Java докачаются автоматически, а вот сохранённые офлайн-имена и настройки придётся вводить заново, в Microsoft-аккаунт — входить заново. Если хотите освободить место, сохранив настройки, удаляйте только <code>.prime\minecraft</code>. Перед удалением закройте лаунчер и игру.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>На Vista не загружаются версии</summary>
+      <div class="faq-body"><p>Современные серверы Mojang требуют TLS 1.2, которого в Windows Vista из штатных средств ОС нет, — на таких системах загрузка может не работать, хотя сам лаунчер запускается. Полноценно всё работает на Windows 7 SP1 с обновлениями и новее, особенно на Windows 10/11.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>Старая версия игры упала на Java 17+</summary>
+      <div class="faq-body"><p>Версии до 1.16.5 требуют именно Java 8. Если подходящей Java 8 нет, лаунчер сам скачает Temurin 8 — просто запустите игру ещё раз и дождитесь загрузки в журнале.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>Как предложить улучшение или сообщить об ошибке?</summary>
+      <div class="faq-body"><p>Напишите на <a href="/cdn-cgi/l/email-protection#2656544f4b43794a475348454e4354665c47085249564d454954560845494b"><span class="__cf_email__" data-cfemail="bfcfcdd6d2dae0d3decad1dcd7dacdffc5de91cbd0cfd4dcd0cdcf91dcd0d2">[email&#160;protected]</span></a>: укажите версию лаунчера, вашу Windows и что именно произошло (можно приложить последние строки журнала). Либо оставьте комментарий ниже.</p></div>
+    </details>
+  </section>
+
+  <!-- ================= COMMENTS ================= -->
+  <section id="comments" class="wrap reveal">
+    <div class="section-head">
+      <h2>Комментарии</h2>
+      <p>Оставьте отзыв, вопрос или предложение — комментарий появится ниже сразу после отправки. Доступно любому желающему, регистрация не нужна.</p>
+    </div>
+    <div class="comments-box">
+      <form class="comment-form" id="commentForm" novalidate>
+        <div>
+          <label for="commentName">Ваше имя или игровой ник</label>
+          <input id="commentName" name="name" type="text" placeholder="Например, DEFLIX" maxlength="30" autocomplete="nickname" required>
+        </div>
+        <div>
+          <label for="commentText">Комментарий</label>
+          <textarea id="commentText" name="text" rows="4" placeholder="Напишите, что думаете о лаунчере, или задайте вопрос…" maxlength="1000" required></textarea>
+        </div>
+        <div class="form-error" id="commentError" role="alert" aria-live="polite"></div>
+        <div>
+          <button class="btn btn-primary" type="submit">💬 Отправить комментарий</button>
+        </div>
+      </form>
+      <div id="commentsList" aria-live="polite"></div>
+      <p class="small-note" id="commentsCount"></p>
+      <p class="small-note">Комментарии хранятся в вашем браузере на этом устройстве. По вопросам и предложениям также работает почта <a href="/cdn-cgi/l/email-protection#304042595d556f5c51455e53585542704a511e445f405b535f42401e535f5d"><span class="__cf_email__" data-cfemail="cebebca7a3ab91a2afbba0ada6abbc8eb4afe0baa1bea5ada1bcbee0ada1a3">[email&#160;protected]</span></a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="logo" href="#top"><span class="cube" aria-hidden="true">P</span><span>PRIME LAUNCHER</span></a>
+      <p>Неофициальный лаунчер Minecraft Java Edition. Не является официальным продуктом Mojang или Microsoft, не аффилирован с ними и не одобрен ими. Minecraft — товарный знак Mojang Synergies AB. Версии игры скачиваются с официальных серверов Mojang.</p>
+    </div>
+    <div class="footer-links">
+      <a class="btn btn-primary btn-small" href="https://cloud.mail.ru/public/RjBu/5fc4ijxV6" target="_blank" rel="noopener">⬇ Скачать лаунчер</a>
+      <a class="btn btn-ghost btn-small" href="/cdn-cgi/l/email-protection#7505071c18102a1914001b161d1007350f145b011a051e161a07055b161a184a0600171f10160148503145504c33503144504d4550314550374050314550374150314550373750314550373050314550374350314550374050314550373150314550374d50314550374050474550314550373050314550374450314550373150314550373050314550374750314550373750314550374050314550373150314550374d503144504d3350474525273c38305047453934203b363d3027">✉ Предложить обновление</a>
+    </div>
+  </div>
+  <div class="wrap"><p style="color:var(--muted);font-size:12.5px;margin-top:18px">© PRIME LAUNCHER · Сделано для игроков · <a href="#comments">Оставить комментарий</a></p></div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+(function () {
+  "use strict";
+
+  /* ---------- reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("visible"); });
+  }
+
+  /* ---------- comments (localStorage with in-memory fallback) ----------
+     NOTE for the site owner: this static version stores comments in each
+     visitor's own browser. To make comments shared between all visitors,
+     connect a small backend (see README.md in the repository) and replace
+     loadComments/saveComments below with fetch() calls to it. */
+  var STORAGE_KEY = "prime-launcher-comments-v1";
+  var memoryFallback = null;
+
+  function loadComments() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      var parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return memoryFallback ? memoryFallback.slice() : [];
+    }
+  }
+
+  function saveComments(list) {
+    memoryFallback = list.slice();
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) { /* in-memory only */ }
+  }
+
+  var listEl = document.getElementById("commentsList");
+  var countEl = document.getElementById("commentsCount");
+  var form = document.getElementById("commentForm");
+  var nameInput = document.getElementById("commentName");
+  var textInput = document.getElementById("commentText");
+  var errorEl = document.getElementById("commentError");
+  var comments = loadComments();
+
+  function formatDate(iso) {
+    try {
+      return new Date(iso).toLocaleString("ru-RU", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    } catch (e) { return ""; }
+  }
+
+  function renderComments() {
+    listEl.innerHTML = "";
+    if (!comments.length) {
+      var empty = document.createElement("div");
+      empty.className = "empty-comments";
+      empty.textContent = "Пока комментариев нет — станьте первым!";
+      listEl.appendChild(empty);
+    } else {
+      comments.forEach(function (c, idx) {
+        var box = document.createElement("article");
+        box.className = "comment";
+
+        var head = document.createElement("div");
+        head.className = "comment-head";
+
+        var name = document.createElement("span");
+        name.className = "comment-name";
+        name.textContent = c.name || "Гость";
+
+        var date = document.createElement("span");
+        date.className = "comment-date";
+        date.textContent = formatDate(c.date);
+
+        var del = document.createElement("button");
+        del.type = "button";
+        del.className = "comment-del";
+        del.textContent = "Удалить";
+        del.setAttribute("aria-label", "Удалить комментарий");
+        del.addEventListener("click", function () {
+          comments.splice(idx, 1);
+          saveComments(comments);
+          renderComments();
+        });
+
+        var text = document.createElement("div");
+        text.className = "comment-text";
+        text.textContent = c.text || "";
+
+        head.appendChild(name);
+        head.appendChild(date);
+        head.appendChild(del);
+        box.appendChild(head);
+        box.appendChild(text);
+        listEl.appendChild(box);
+      });
+    }
+    countEl.textContent = comments.length
+      ? "Комментариев: " + comments.length
+      : "";
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var name = (nameInput.value || "").trim();
+    var text = (textInput.value || "").trim();
+    errorEl.textContent = "";
+    if (name.length < 2) { errorEl.textContent = "Укажите имя (минимум 2 символа)."; nameInput.focus(); return; }
+    if (text.length < 2) { errorEl.textContent = "Напишите комментарий (минимум 2 символа)."; textInput.focus(); return; }
+    comments.unshift({ name: name, text: text, date: new Date().toISOString() });
+    saveComments(comments);
+    renderComments();
+    textInput.value = "";
+    textInput.focus();
+  });
+
+  renderComments();
+})();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a711b9a3eda80bde',t:'MTc5ODQ3MzA3Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a711b9a3eda80bde',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,11 @@
+# Render Blueprint: PRIME LAUNCHER landing page (static site, no build step).
+# How to use: push this file to the ROOT of the GitHub repo (branch main),
+# then in Render Dashboard: New -> Blueprint -> select the repo -> Apply.
+# Render serves the repo root as-is (staticPublishPath: .), i.e. index.html.
+services:
+  - type: web
+    name: prime-launcher
+    runtime: static
+    branch: main
+    buildCommand: 'echo "Static site: no build required"'
+    staticPublishPath: .

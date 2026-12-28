@@ -183,31 +183,11 @@
   details.faq summary:hover{color:var(--neon)}
   details.faq .faq-body{padding:0 0 14px;color:#cdeeda;font-size:14.5px}
   details.faq .faq-body p{margin:6px 0}
-  /* comments */
-  .comments-box{background:var(--panel);border:1px solid var(--border-soft);border-radius:20px;padding:26px}
-  .comment-form{display:grid;gap:12px;margin-bottom:22px}
-  .comment-form label{font-weight:700;font-size:14px}
-  .comment-form input,.comment-form textarea{
-    width:100%;background:#020c06;border:1px solid var(--border-soft);border-radius:10px;
-    color:var(--text);padding:11px 13px;font:inherit;font-size:15px;
-  }
-  .comment-form input:focus,.comment-form textarea:focus{border-color:var(--neon)}
-  .form-error{color:var(--danger);font-size:14px;min-height:1.2em}
-  .comment{
-    border:1px solid var(--border-soft);border-radius:14px;padding:14px 16px;margin-bottom:12px;
-    background:linear-gradient(180deg,rgba(61,255,143,.04),transparent),#050f09;
-  }
-  .comment-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
-  .comment-name{font-weight:800;color:var(--neon)}
-  .comment-date{color:var(--muted);font-size:12.5px}
-  .comment-text{white-space:pre-wrap;word-break:break-word;font-size:15px}
-  .comment-del{
-    margin-left:auto;background:none;border:1px solid var(--border-soft);color:var(--muted);
-    border-radius:8px;padding:3px 9px;cursor:pointer;font-size:12.5px;
-  }
-  .comment-del:hover{color:var(--danger);border-color:var(--danger)}
-  .empty-comments{color:var(--muted);border:1px dashed var(--border-soft);border-radius:14px;padding:18px;text-align:center}
-  .small-note{color:var(--muted);font-size:12.5px;margin-top:10px}
+  /* contact */
+  .contact-box{background:var(--panel);border:1px solid var(--border-soft);border-radius:20px;padding:26px;text-align:center}
+  .contact-email{font-size:clamp(18px,3.4vw,27px);font-weight:800;color:var(--neon);word-break:break-all;text-decoration:none}
+  .contact-email:hover{text-decoration:underline}
+  .contact-box .cta-row{justify-content:center}
   /* footer */
   footer.site{border-top:1px solid var(--border-soft);padding:30px 0 40px;margin-top:20px}
   .footer-grid{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
@@ -228,7 +208,7 @@
   @media (max-width: 640px){
     .nav nav{display:none}
     .hero{padding-top:34px}
-    .download-box,.comments-box{padding:20px}
+    .download-box,.contact-box{padding:20px}
     .cta-row .btn{flex:1 1 100%}
   }
 </style>
@@ -246,7 +226,7 @@
       <a href="#download">Скачать</a>
       <a href="#guide">Инструкция</a>
       <a href="#faq">Вопросы</a>
-      <a href="#comments">Комментарии</a>
+      <a href="#contact">Контакты</a>
     </nav>
     <a class="btn btn-primary btn-small" href="https://cloud.mail.ru/public/RjBu/5fc4ijxV6" target="_blank" rel="noopener">Скачать ⬇</a>
   </div>
@@ -263,7 +243,7 @@
         <p class="disclaimer">PRIME LAUNCHER не аффилирован с Mojang, Microsoft и Xbox и не одобрен ими. Файлов игры в лаунчере нет — версии скачиваются с официальных серверов Mojang.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://cloud.mail.ru/public/RjBu/5fc4ijxV6" target="_blank" rel="noopener">⬇ Скачать PRIME_LAUNCHER.exe</a>
-          <a class="btn btn-ghost" href="/cdn-cgi/l/email-protection#512123383c340e3d30243f32393423112b307f253e213a323e23217f323e3c6e2224333b3432256c7415617468177415607469617415617413647415617413657415617413137415617413147415617413677415617413647415617413157415617413697415617413647463617415617413147415617413607415617413157415617413147415617413637415617413137415617413647415617413157415617413697415607469177463610103181c147463611d10041f12191403">✉ Предложить обновление</a>
+          <a class="btn btn-ghost" href="/cdn-cgi/l/email-protection#a8d8dac1c5cdf7c4c9ddc6cbc0cddae8d2c986dcc7d8c3cbc7dad886cbc7c597dbddcac2cdcbdc958dec988d91ee8dec998d90988dec988dea9d8dec988dea9c8dec988deaea8dec988deaed8dec988dea9e8dec988dea9d8dec988deaec8dec988dea908dec988dea9d8d9a988dec988deaed8dec988dea998dec988deaec8dec988deaed8dec988dea9a8dec988deaea8dec988dea9d8dec988deaec8dec988dea908dec998d90ee8d9a98f8fae1e5ed8d9a98e4e9fde6ebe0edfa">✉ Предложить обновление</a>
         </div>
         <div class="chips">
           <span class="chip">Windows Vista–11</span>
@@ -375,9 +355,9 @@
       </div>
       <div class="download-actions">
         <a class="btn btn-primary" href="https://cloud.mail.ru/public/RjBu/5fc4ijxV6" target="_blank" rel="noopener">⬇ Скачать с облака Mail.ru</a>
-        <a class="btn btn-ghost" href="/cdn-cgi/l/email-protection#aededcc7c3cbf1c2cfdbc0cdc6cbdceed4cf80dac1dec5cdc1dcde80cdc1c391dddbccc4cbcdda938bea9e8b97e88bea9f8b969e8bea9e8bec9b8bea9e8bec9a8bea9e8becec8bea9e8beceb8bea9e8bec988bea9e8bec9b8bea9e8becea8bea9e8bec968bea9e8bec9b8b9c9e8bea9e8beceb8bea9e8bec9f8bea9e8becea8bea9e8beceb8bea9e8bec9c8bea9e8becec8bea9e8bec9b8bea9e8becea8bea9e8bec968bea9f8b96e88b9c9efefce7e3eb8b9c9ee2effbe0ede6ebfc88ccc1cad7938bea9e8b979c8bea9e8bec9b8bea9f8b969e8bea9f8b969f8bea9e8bec968bea9f8b96e88b9c9e8bea9e8becec8bea9e8bec9e8bea9f8b969d8bea9e8becea8bea9f8b96998bea9e8bec9b8bea9f8b969e8bea9e8bec9e8b9def8b9eea8b9eef8bea9e8b979c8bea9e8bec9e8bea9f8b96968bea9e8bec9e8b9c9e8bea9e8b97eb8bea9e8bef9f8b9def8b9eea8b9eef8bea9e8bef998bea9f8b969c8bea9e8beceb8b9c9e8bea9e8bece88bea9f8b969e8bea9e8bec9b8bea9e8bec9a8bea9e8becec8bea9e8bec9e8bea9e8bec9d8bea9e8bec9e8bea9e8bec9b8bea9e8beced8b9def8b9eea8b9eef">✉ Предложить обновление</a>
+        <a class="btn btn-ghost" href="/cdn-cgi/l/email-protection#fb8b8992969ea4979a8e9598939e89bb819ad58f948b909894898bd5989496c4888e99919e988fc6debfcbdec2bddebfcadec3cbdebfcbdeb9cedebfcbdeb9cfdebfcbdeb9b9debfcbdeb9bedebfcbdeb9cddebfcbdeb9cedebfcbdeb9bfdebfcbdeb9c3debfcbdeb9cedec9cbdebfcbdeb9bedebfcbdeb9cadebfcbdeb9bfdebfcbdeb9bedebfcbdeb9c9debfcbdeb9b9debfcbdeb9cedebfcbdeb9bfdebfcbdeb9c3debfcadec3bddec9cbaba9b2b6bedec9cbb7baaeb5b8b3bea9dd99949f82c6debfcbdec2c9debfcbdeb9cedebfcadec3cbdebfcadec3cadebfcbdeb9c3debfcadec3bddec9cbdebfcbdeb9b9debfcbdeb9cbdebfcadec3c8debfcbdeb9bfdebfcadec3ccdebfcbdeb9cedebfcadec3cbdebfcbdeb9cbdec8badecbbfdecbbadebfcbdec2c9debfcbdeb9cbdebfcadec3c3debfcbdeb9cbdec9cbdebfcbdec2bedebfcbdebacadec8badecbbfdecbbadebfcbdebaccdebfcadec3c9debfcbdeb9bedec9cbdebfcbdeb9bddebfcadec3cbdebfcbdeb9cedebfcbdeb9cfdebfcbdeb9b9debfcbdeb9cbdebfcbdeb9c8debfcbdeb9cbdebfcbdeb9cedebfcbdeb9b8dec8badecbbfdecbba">✉ Предложить обновление</a>
       </div>
-      <p class="note">Не нашёл нужную функцию или встретил ошибку? Напишите на <a href="/cdn-cgi/l/email-protection#9bebe9f2f6fec4f7faeef5f8f3fee9dbe1fab5eff4ebf0f8f4e9ebb5f8f4f6"><span class="__cf_email__" data-cfemail="5525273c38300a3934203b363d3027152f347b213a253e363a27257b363a38">[email&#160;protected]</span></a> — каждое предложение по обновлению читается.</p>
+      <p class="note">Не нашёл нужную функцию или встретил ошибку? Напишите на <a href="/cdn-cgi/l/email-protection#4333312a2e261c2f22362d202b26310339226d372c3328202c31336d202c2e"><span class="__cf_email__" data-cfemail="bdcdcfd4d0d8e2d1dcc8d3ded5d8cffdc7dc93c9d2cdd6ded2cfcd93ded2d0">[email&#160;protected]</span></a> — каждое предложение по обновлению читается.</p>
     </div>
   </section>
 
@@ -487,7 +467,7 @@
   <section id="faq" class="wrap reveal">
     <div class="section-head">
       <h2>Частые проблемы</h2>
-      <p>Если здесь нет ответа — напишите на <a href="/cdn-cgi/l/email-protection#c0b0b2a9ada59faca1b5aea3a8a5b280baa1eeb4afb0aba3afb2b0eea3afad"><span class="__cf_email__" data-cfemail="b2c2c0dbdfd7edded3c7dcd1dad7c0f2c8d39cc6ddc2d9d1ddc0c29cd1dddf">[email&#160;protected]</span></a> или оставьте комментарий ниже.</p>
+      <p>Если здесь нет ответа — напишите на <a href="/cdn-cgi/l/email-protection#1d6d6f74707842717c68737e75786f5d677c3369726d767e726f6d337e7270"><span class="__cf_email__" data-cfemail="5323213a3e360c3f32263d303b36211329327d273c2338303c21237d303c3e">[email&#160;protected]</span></a>.</p>
     </div>
 
     <details class="faq">
@@ -522,34 +502,24 @@
 
     <details class="faq">
       <summary>Как предложить улучшение или сообщить об ошибке?</summary>
-      <div class="faq-body"><p>Напишите на <a href="/cdn-cgi/l/email-protection#2656544f4b43794a475348454e4354665c47085249564d454954560845494b"><span class="__cf_email__" data-cfemail="bfcfcdd6d2dae0d3decad1dcd7dacdffc5de91cbd0cfd4dcd0cdcf91dcd0d2">[email&#160;protected]</span></a>: укажите версию лаунчера, вашу Windows и что именно произошло (можно приложить последние строки журнала). Либо оставьте комментарий ниже.</p></div>
+      <div class="faq-body"><p>Напишите на <a href="/cdn-cgi/l/email-protection#d5a5a7bcb8b08ab9b4a0bbb6bdb0a795afb4fba1baa5beb6baa7a5fbb6bab8"><span class="__cf_email__" data-cfemail="92e2e0fbfff7cdfef3e7fcf1faf7e0d2e8f3bce6fde2f9f1fde0e2bcf1fdff">[email&#160;protected]</span></a>: укажите версию лаунчера, вашу Windows и что именно произошло (можно приложить последние строки журнала).</p></div>
     </details>
   </section>
 
-  <!-- ================= COMMENTS ================= -->
-  <section id="comments" class="wrap reveal">
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="wrap reveal">
     <div class="section-head">
-      <h2>Комментарии</h2>
-      <p>Оставьте отзыв, вопрос или предложение — комментарий появится ниже сразу после отправки. Доступно любому желающему, регистрация не нужна.</p>
+      <h2>Связаться с нами</h2>
+      <p>Вопросы, отзывы, предложения по обновлению лаунчера и сообщения об ошибках принимаем по почте.</p>
     </div>
-    <div class="comments-box">
-      <form class="comment-form" id="commentForm" novalidate>
-        <div>
-          <label for="commentName">Ваше имя или игровой ник</label>
-          <input id="commentName" name="name" type="text" placeholder="Например, DEFLIX" maxlength="30" autocomplete="nickname" required>
-        </div>
-        <div>
-          <label for="commentText">Комментарий</label>
-          <textarea id="commentText" name="text" rows="4" placeholder="Напишите, что думаете о лаунчере, или задайте вопрос…" maxlength="1000" required></textarea>
-        </div>
-        <div class="form-error" id="commentError" role="alert" aria-live="polite"></div>
-        <div>
-          <button class="btn btn-primary" type="submit">💬 Отправить комментарий</button>
-        </div>
-      </form>
-      <div id="commentsList" aria-live="polite"></div>
-      <p class="small-note" id="commentsCount"></p>
-      <p class="small-note">Комментарии хранятся в вашем браузере на этом устройстве. По вопросам и предложениям также работает почта <a href="/cdn-cgi/l/email-protection#304042595d556f5c51455e53585542704a511e445f405b535f42401e535f5d"><span class="__cf_email__" data-cfemail="cebebca7a3ab91a2afbba0ada6abbc8eb4afe0baa1bea5ada1bcbee0ada1a3">[email&#160;protected]</span></a>.</p>
+    <div class="contact-box">
+      <p style="margin:0 0 10px;color:var(--muted)">Напишите на:</p>
+      <p style="margin:0 0 14px"><a class="contact-email" href="/cdn-cgi/l/email-protection#f8888a91959da794998d969b909d8ab88299d68c9788939b978a88d69b9795"><span class="__cf_email__" data-cfemail="deaeacb7b3bb81b2bfabb0bdb6bbac9ea4bff0aab1aeb5bdb1acaef0bdb1b3">[email&#160;protected]</span></a></p>
+      <p style="color:var(--muted);max-width:640px;margin:0 auto 20px">В письме укажите версию лаунчера и вашу Windows; при ошибке приложите последние строки журнала — так мы сможем помочь быстрее.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/cdn-cgi/l/email-protection#6414160d09013b0805110a070c0116241e054a100b140f070b16144a070b095b1711060e01071059412054415d22412055415c5441205441265141205441265041205441262641205441262141205441265241205441265141205441262041205441265c41205441265141565441205441262141205441265541205441262041205441262141205441265641205441262641205441265141205441262041205441265c412055415c2241565434362d29214156542825312a272c213642060b001d59412054415d56412054412651412055415c54412055415c5541205441265c412055415c22415654412054412626412054412654412055415c57412054412620412055415c53412054412651412055415c54412054412654415725415420415425412054415d56412054412654412055415c5c412054412654415654412054415d21412054412555415725415420415425412054412553412055415c56412054412621415654412054412622412055415c54412054412651412054412650412054412626412054412654412054412657412054412654412054412651412054412627415725415420415425">✉ Предложить обновление</a>
+        <a class="btn btn-ghost" href="/cdn-cgi/l/email-protection#bececcd7d3dbe1d2dfcbd0ddd6dbccfec4df90cad1ced5ddd1ccce90ddd1d381cdcbdcd4dbddca839bfa8e9b87fb9bfa8f9b86869bfa8e9bfc869bfa8e9bfc8f9bfa8e9bfcff9bfa8e9bfc8e9b8c8eeeecf7f3fb9b8c8ef2ffebf0fdf6fbec98dcd1dac7839bfa8e9b878c9bfa8e9bfc8b9bfa8f9b868e9bfa8f9b868f9bfa8e9bfc869bfa8f9b86f89b8c8e9bfa8e9bfcfc9bfa8e9bfc8e9bfa8f9b868d9bfa8e9bfcfa9bfa8f9b86899bfa8e9bfc8b9bfa8f9b868e9bfa8e9bfc8e9b8dff9b8efa9b8eff9bfa8e9b878c9bfa8e9bfc8e9bfa8f9b86869bfa8e9bfc8e9b8c8ee9d7d0dad1c9cd9b8dff9b8efa9b8eff9bfa8e9bff899bfa8f9b868c9bfa8e9bfcfb9b8c8e9bfa8e9bfcf89bfa8f9b868e9bfa8e9bfcfb9bfa8e9bfc869bfa8e9bfc899bfa8e9bfcfb9bfa8f9b86869bfa8e9bfcfc9bfa8e9bfcfb9b8dff9b8efa9b8eff9bfa8e9b87f89bfa8e9bfcfb9bfa8f9b868f9bfa8e9bfcfc9bfa8e9bfc8b9bfa8e9bfc8a9bfa8e9bfcfa9bfa8e9bfc869bfa8e9bfc8b9b8c8e9bfa8f9b868f9bfa8f9b868c9bfa8f9b868e9bfa8e9bfcfb9bfa8e9bfcff9bfa8e9bfc869b8c8e9bfa8e9bfc889bfa8f9b868d9bfa8f9b868e9bfa8e9bfcfa9bfa8e9bfc8e9bfa8e9bfcfc9bfa8e9bfc8e9b8c8e9b8c869bfa8e9bfc8b9bfa8f9b868f9bfa8e9bfcfc9bfa8e9bfc869b8c8e9bfa8e9bfc8b9bfa8f9b868f9bfa8f9b868c9bfa8f9b86fd9b8c879b8dff9b8efa9b8eff">Сообщить об ошибке</a>
+      </div>
     </div>
   </section>
 </main>
@@ -562,10 +532,10 @@
     </div>
     <div class="footer-links">
       <a class="btn btn-primary btn-small" href="https://cloud.mail.ru/public/RjBu/5fc4ijxV6" target="_blank" rel="noopener">⬇ Скачать лаунчер</a>
-      <a class="btn btn-ghost btn-small" href="/cdn-cgi/l/email-protection#7505071c18102a1914001b161d1007350f145b011a051e161a07055b161a184a0600171f10160148503145504c33503144504d4550314550374050314550374150314550373750314550373050314550374350314550374050314550373150314550374d50314550374050474550314550373050314550374450314550373150314550373050314550374750314550373750314550374050314550373150314550374d503144504d3350474525273c38305047453934203b363d3027">✉ Предложить обновление</a>
+      <a class="btn btn-ghost btn-small" href="/cdn-cgi/l/email-protection#94e4e6fdf9f1cbf8f5e1faf7fcf1e6d4eef5bae0fbe4fff7fbe6e4baf7fbf9abe7e1f6fef1f7e0a9b1d0a4b1add2b1d0a5b1aca4b1d0a4b1d6a1b1d0a4b1d6a0b1d0a4b1d6d6b1d0a4b1d6d1b1d0a4b1d6a2b1d0a4b1d6a1b1d0a4b1d6d0b1d0a4b1d6acb1d0a4b1d6a1b1a6a4b1d0a4b1d6d1b1d0a4b1d6a5b1d0a4b1d6d0b1d0a4b1d6d1b1d0a4b1d6a6b1d0a4b1d6d6b1d0a4b1d6a1b1d0a4b1d6d0b1d0a4b1d6acb1d0a5b1acd2b1a6a4c4c6ddd9d1b1a6a4d8d5c1dad7dcd1c6">✉ Предложить обновление</a>
     </div>
   </div>
-  <div class="wrap"><p style="color:var(--muted);font-size:12.5px;margin-top:18px">© PRIME LAUNCHER · Сделано для игроков · <a href="#comments">Оставить комментарий</a></p></div>
+  <div class="wrap"><p style="color:var(--muted);font-size:12.5px;margin-top:18px">© PRIME LAUNCHER · Сделано для игроков · <a href="/cdn-cgi/l/email-protection#3c4c4e55515963505d49525f54594e7c465d1248534c575f534e4c125f5351"><span class="__cf_email__" data-cfemail="b0c0c2d9ddd5efdcd1c5ded3d8d5c2f0cad19ec4dfc0dbd3dfc2c09ed3dfdd">[email&#160;protected]</span></a></p></div>
 </footer>
 
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
@@ -584,112 +554,7 @@
   } else {
     revealEls.forEach(function (el) { el.classList.add("visible"); });
   }
-
-  /* ---------- comments (localStorage with in-memory fallback) ----------
-     NOTE for the site owner: this static version stores comments in each
-     visitor's own browser. To make comments shared between all visitors,
-     connect a small backend (see README.md in the repository) and replace
-     loadComments/saveComments below with fetch() calls to it. */
-  var STORAGE_KEY = "prime-launcher-comments-v1";
-  var memoryFallback = null;
-
-  function loadComments() {
-    try {
-      var raw = window.localStorage.getItem(STORAGE_KEY);
-      if (!raw) return [];
-      var parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
-    } catch (e) {
-      return memoryFallback ? memoryFallback.slice() : [];
-    }
-  }
-
-  function saveComments(list) {
-    memoryFallback = list.slice();
-    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) { /* in-memory only */ }
-  }
-
-  var listEl = document.getElementById("commentsList");
-  var countEl = document.getElementById("commentsCount");
-  var form = document.getElementById("commentForm");
-  var nameInput = document.getElementById("commentName");
-  var textInput = document.getElementById("commentText");
-  var errorEl = document.getElementById("commentError");
-  var comments = loadComments();
-
-  function formatDate(iso) {
-    try {
-      return new Date(iso).toLocaleString("ru-RU", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
-    } catch (e) { return ""; }
-  }
-
-  function renderComments() {
-    listEl.innerHTML = "";
-    if (!comments.length) {
-      var empty = document.createElement("div");
-      empty.className = "empty-comments";
-      empty.textContent = "Пока комментариев нет — станьте первым!";
-      listEl.appendChild(empty);
-    } else {
-      comments.forEach(function (c, idx) {
-        var box = document.createElement("article");
-        box.className = "comment";
-
-        var head = document.createElement("div");
-        head.className = "comment-head";
-
-        var name = document.createElement("span");
-        name.className = "comment-name";
-        name.textContent = c.name || "Гость";
-
-        var date = document.createElement("span");
-        date.className = "comment-date";
-        date.textContent = formatDate(c.date);
-
-        var del = document.createElement("button");
-        del.type = "button";
-        del.className = "comment-del";
-        del.textContent = "Удалить";
-        del.setAttribute("aria-label", "Удалить комментарий");
-        del.addEventListener("click", function () {
-          comments.splice(idx, 1);
-          saveComments(comments);
-          renderComments();
-        });
-
-        var text = document.createElement("div");
-        text.className = "comment-text";
-        text.textContent = c.text || "";
-
-        head.appendChild(name);
-        head.appendChild(date);
-        head.appendChild(del);
-        box.appendChild(head);
-        box.appendChild(text);
-        listEl.appendChild(box);
-      });
-    }
-    countEl.textContent = comments.length
-      ? "Комментариев: " + comments.length
-      : "";
-  }
-
-  form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var name = (nameInput.value || "").trim();
-    var text = (textInput.value || "").trim();
-    errorEl.textContent = "";
-    if (name.length < 2) { errorEl.textContent = "Укажите имя (минимум 2 символа)."; nameInput.focus(); return; }
-    if (text.length < 2) { errorEl.textContent = "Напишите комментарий (минимум 2 символа)."; textInput.focus(); return; }
-    comments.unshift({ name: name, text: text, date: new Date().toISOString() });
-    saveComments(comments);
-    renderComments();
-    textInput.value = "";
-    textInput.focus();
-  });
-
-  renderComments();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a711b9a3eda80bde',t:'MTc5ODQ3MzA3Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a711b9a3eda80bde',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a71215128b6326c2',t:'MTc5ODQ3NjgxOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a71215128b6326c2',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
